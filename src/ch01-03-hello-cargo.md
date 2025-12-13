@@ -44,11 +44,11 @@ edition = "2024"
 Esse arquivo no formato [_TOML_][toml]<!-- ignore --> (_Tom’s Obvious, Minimal
 Language_) é a configuração do Cargo.
 
-A primeira linha `[package]` indica que as declarações que estão "dentro" da secção são configurações do pacote. A maneira de adicionar mais informações a esse arquivo veremos em outra sessão.
+A primeira linha `[package]` indica que as declarações que estão "dentro" da seção são configurações do pacote. A maneira de adicionar mais informações a esse arquivo veremos em outra seção.
 
 As próximas três linhas definem as informações que o Cargo precisa para compilar o seu programa: nome, versão e edição do Rust. Voltaremos falar sobre `edition` no [Apêndice E][appendix-e]<!-- ignore -->.
 
-A última linha, `[dependencies]`, inicia a sessão que lista todas as dependências do seu projeto. Em Rust, pacotes de códigos chamamos _crates_. Não iremos utilizar nenhum outro _crates_ para esse projeto, mas iremos utilizar no nosso projeto do Capítulo 2.
+A última linha, `[dependencies]`, inicia a seção que lista todas as dependências do seu projeto. Em Rust, pacotes de códigos chamamos _crates_. Não iremos utilizar nenhum outro _crates_ para esse projeto, mas iremos utilizar no nosso projeto do Capítulo 2.
 
 Abra `_src/main.rs_` e dê uma olhada:
 

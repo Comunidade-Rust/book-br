@@ -6,23 +6,23 @@ use rand::Rng;
 
 fn main() {
     // ANCHOR_END: ch07-04
-    println!("Guess the number!");
+    println!("Adivinhe o número!");
 
     // ANCHOR: ch07-04
     let secret_number = rand::thread_rng().gen_range(1..=100);
     // ANCHOR_END: ch07-04
 
-    println!("The secret number is: {secret_number}");
+    println!("O número secreto é: {secret_number}");
 
-    println!("Please input your guess.");
+    println!("Por favor, digite o seu palpite.");
 
     let mut guess = String::new();
 
     io::stdin()
         .read_line(&mut guess)
-        .expect("Failed to read line");
+        .expect("Erro ou ler seu palpite.");
 
-    println!("You guessed: {guess}");
+    println!("Seu palpite é: {guess}");
     // ANCHOR: ch07-04
 }
 // ANCHOR_END: ch07-04
