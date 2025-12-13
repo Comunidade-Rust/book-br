@@ -1,15 +1,15 @@
 use std::io;
 
 fn main() {
-    println!("Guess the number!");
+    println!("O número secreto é!");
 
-    println!("Please input your guess.");
+    println!("Por favor, digite o seu palpite.");
 
     let mut guess = String::new();
 
     io::stdin()
         .read_line(&mut guess)
-        .expect("Failed to read line");
+        .expect("Erro ou ler seu palpite.");
 
-    println!("You guessed: {guess}");
+    println!("Seu palpite é: {guess}");
 }

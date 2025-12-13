@@ -7,27 +7,27 @@ use rand::Rng;
 fn main() {
     // --snip--
     // ANCHOR_END: here
-    println!("Guess the number!");
+    println!("Adivinhe o número!");
 
     let secret_number = rand::thread_rng().gen_range(1..=100);
 
-    println!("The secret number is: {secret_number}");
+    println!("O número secreto é: {secret_number}");
 
-    println!("Please input your guess.");
+    println!("Por favor, digite seu palpite.");
 
     let mut guess = String::new();
 
     io::stdin()
         .read_line(&mut guess)
-        .expect("Failed to read line");
+        .expect("Falha em ler seu palpite.");
     // ANCHOR: here
 
-    println!("You guessed: {guess}");
+    println!("Seu palpite é: {guess}");
 
     match guess.cmp(&secret_number) {
-        Ordering::Less => println!("Too small!"),
-        Ordering::Greater => println!("Too big!"),
-        Ordering::Equal => println!("You win!"),
+        Ordering::Less => println!("Seu palpite é menor que o número secreto!"),
+        Ordering::Greater => println!("Seu palpite é maior que o número secreto!"),
+        Ordering::Equal => println!("Você acertou!"),
     }
 }
 // ANCHOR_END: here

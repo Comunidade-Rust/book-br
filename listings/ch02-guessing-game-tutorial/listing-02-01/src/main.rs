@@ -7,9 +7,9 @@ use std::io;
 fn main() {
     // ANCHOR_END: main
     // ANCHOR: print
-    println!("Guess the number!");
+    println!("Adivinhe o número!");
 
-    println!("Please input your guess.");
+    println!("Por favor, digite o seu palpite: ");
     // ANCHOR_END: print
 
     // ANCHOR: string
@@ -21,11 +21,11 @@ fn main() {
         .read_line(&mut guess)
         // ANCHOR_END: read
         // ANCHOR: expect
-        .expect("Failed to read line");
+        .expect("Erro ou ler seu palpite.");
     // ANCHOR_END: expect
 
     // ANCHOR: print_guess
-    println!("You guessed: {guess}");
+    println!("Seu palpite é: {guess}");
     // ANCHOR_END: print_guess
 }
 // ANCHOR: all
