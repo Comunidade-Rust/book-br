@@ -5,8 +5,8 @@ fn main() {
 
     {
         let x = x * 2;
-        println!("The value of x in the inner scope is: {x}");
+        println!("O valor de X nesse escopo é: {x}");
     }
 
-    println!("The value of x is: {x}");
+    println!("O valor de X é: {x}");
 }
