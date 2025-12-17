@@ -2,5 +2,5 @@ $ cargo run
    Compiling variables v0.1.0 (file:///projects/variables)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.31s
      Running `target/debug/variables`
-The value of x in the inner scope is: 12
-The value of x is: 6
+O valor de X nesse escopo é: 12
+O valor de X é: 6

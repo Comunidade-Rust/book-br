@@ -1,6 +1,6 @@
 fn main() {
     let mut x = 5;
-    println!("The value of x is: {x}");
+    println!("O valor de X é: {x}");
     x = 6;
-    println!("The value of x is: {x}");
+    println!("O valor de X é: {x}");
 }

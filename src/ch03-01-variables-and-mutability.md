@@ -1,190 +1,105 @@
-## Variables and Mutability
+## Variáveis e Mutabilidade
 
-As mentioned in the [“Storing Values with
-Variables”][storing-values-with-variables]<!-- ignore --> section, by default,
-variables are immutable. This is one of many nudges Rust gives you to write
-your code in a way that takes advantage of the safety and easy concurrency that
-Rust offers. However, you still have the option to make your variables mutable.
-Let’s explore how and why Rust encourages you to favor immutability and why
-sometimes you might want to opt out.
+Em [Armazenando Valores com Variáveis][storing-values-with-variables]<!-- ignore --> abordamos que, por padrão, variáveis são imutáveis. Essa é uma das formas que o Rust nos fornece para escrevermos código seguros e rápidos. Porém, veremos como você pode tornar variáveis imutáveis em variáveis mutáveis e também exploremos como e por que, Rust estimula o uso de variáveis imutáveis e quando não usar imutabilidade.
 
-When a variable is immutable, once a value is bound to a name, you can’t change
-that value. To illustrate this, generate a new project called _variables_ in
-your _projects_ directory by using `cargo new variables`.
+Quando dizemos que uma variável é imutável significa que uma vez que um valor é atribuído você não pode mudar. Para que entendamos melhor esse conceito, crie um novo projeto chamado  _variables_ na sua pasta de _projects_ e para isso você pode executar `cargo new variables`.
 
-Then, in your new _variables_ directory, open _src/main.rs_ and replace its
-code with the following code, which won’t compile just yet:
+Então, na pasta chamada _variables_ abra _src/main.rs_ e substitua o código presente por:
 
-<span class="filename">Filename: src/main.rs</span>
-
+<span class="filename">Nome do arquivo: src/main.rs</span>
+ 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-01-variables-are-immutable/src/main.rs}}
 ```
-
-Save and run the program using `cargo run`. You should receive an error message
-regarding an immutability error, as shown in this output:
+Salve e execute o programa usando `cargo run`. Você deverá receber uma mensagem de erro em relação à imutabilidade:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-01-variables-are-immutable/output.txt}}
 ```
+Esse exemplo mostra como o compilador ajuda você a encontrar erros em seu programa. Mensagens de erro podem ser frustante, mas, na verdade, elas significam que o seu programa não está fazendo o que deveria e isso não significa que você não é um bom programador! Rustaceans experientes também recebem mensagens de erro.
 
-This example shows how the compiler helps you find errors in your programs.
-Compiler errors can be frustrating, but really they only mean your program
-isn’t safely doing what you want it to do yet; they do _not_ mean that you’re
-not a good programmer! Experienced Rustaceans still get compiler errors.
+A mensagem de erro `` cannot assign twice to immutable variable `x` `` é porque tentamos atribuir em segundo valor a variável `x` que até o momento é imutável.
 
-You received the error message `` cannot assign twice to immutable variable `x` `` because you tried to assign a second value to the immutable `x` variable.
+Ao tentarmos atribuir novo valor a uma variável imutável é importante que os erros aconteçam em tempo de compilação, porque situações como essa levam a erros (bugs) no programa. Se em uma parte do programa assumimos que o valor dessa variável nunca mudará e depois em outra parte ocorre a mudança, possivelmente a primeira parte do seu código não faça o que você espera que faça. Erros desse tipo são difíceis de rastrear, especialmente quando a mudança ocorre apenas "algumas vezes". O compilador do Rust nos ajuda garantindo que uma variável definida como imutável ela seja de fato imutável e assim não precisamos ficar controlando isso manualmente.
 
-It’s important that we get compile-time errors when we attempt to change a
-value that’s designated as immutable, because this very situation can lead to
-bugs. If one part of our code operates on the assumption that a value will
-never change and another part of our code changes that value, it’s possible
-that the first part of the code won’t do what it was designed to do. The cause
-of this kind of bug can be difficult to track down after the fact, especially
-when the second piece of code changes the value only _sometimes_. The Rust
-compiler guarantees that when you state that a value won’t change, it really
-won’t change, so you don’t have to keep track of it yourself. Your code is thus
-easier to reason through.
+Mutabilidade pode ser útil e conveniente. Embora variáveis sejam imutáveis por padrão é possível torna-lá mutável usando a palavra reservada `mut` imediatamente a frente do nome da variável como fizemos no [Capítulo 2][storing-values-with-variables]<!-- ignore -->. Adicionando o `mut` você sinaliza que em algum momento no seu código o valor inicialmente atribuído a variável será modificado.
 
-But mutability can be very useful and can make code more convenient to write.
-Although variables are immutable by default, you can make them mutable by
-adding `mut` in front of the variable name as you did in [Chapter
-2][storing-values-with-variables]<!-- ignore -->. Adding `mut` also conveys
-intent to future readers of the code by indicating that other parts of the code
-will be changing this variable’s value.
+Por exemplo, faremos umas mudanças em _src/main.rs_:
 
-For example, let’s change _src/main.rs_ to the following:
-
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Nome do arquivo: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-02-adding-mut/src/main.rs}}
 ```
 
-When we run the program now, we get this:
+Quando executamos o programa temos:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-02-adding-mut/output.txt}}
 ```
-
-We’re allowed to change the value bound to `x` from `5` to `6` when `mut` is
-used. Ultimately, deciding whether to use mutability or not is up to you and
-depends on what you think is clearest in that particular situation.
+Agora é possível mudar `x` de `5` para `6` por usar `mut`. A decisão de usar ou não a mutabilidade depende do que você considera apropriado para situação.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="constants"></a>
 
-### Declaring Constants
+### Declarando Constantes
+ Assim como variáveis imutáveis as _constants_ são valores que não aceita mudança, mas existe algumas diferenças entre constantes (`const`) e variaveis (`let`).
 
-Like immutable variables, _constants_ are values that are bound to a name and
-are not allowed to change, but there are a few differences between constants
-and variables.
+>[!CAUTION]
+Não é permitido o uso de `mut` em constantes.
 
-First, you aren’t allowed to use `mut` with constants. Constants aren’t just
-immutable by default—they’re always immutable. You declare constants using the
-`const` keyword instead of the `let` keyword, and the type of the value _must_
-be annotated. We’ll cover types and type annotations in the next section,
-[“Data Types”][data-types]<!-- ignore -->, so don’t worry about the details
-right now. Just know that you must always annotate the type.
+Declaramos constantes usando a palavra-chave `const`, nome e tipo. Iremos abordar tipo em [Tipos de dados][data-types]<!-- ignore -->, então não se preocupe com detalhes. Por enquanto vamos **sempre** informar o tipo.
 
-Constants can be declared in any scope, including the global scope, which makes
-them useful for values that many parts of code need to know about.
+Constantes também podem ser declaradas em qualquer escopo, até mesmo no escopo global e isso é bem útil possibilitando o uso em muitas partes do código.
 
-The last difference is that constants may be set only to a constant expression,
-not the result of a value that could only be computed at runtime.
+A última diferença é que constantes são definidas com uma expressão constante. Por exemplo, uma `const` não pode ser resultado calculado em tempo de execução.
 
-Here’s an example of a constant declaration:
+Exemplo:
 
 ```rust
 const THREE_HOURS_IN_SECONDS: u32 = 60 * 60 * 3;
 ```
+A constante nomeada como `THREE_HOURS_IN_SECONDS` é o resultado da multiplicação de 60 (número de segundos em um minuto) multiplicado por 60 (número de minutos em uma hora) multiplicado por 3 (número de horas que queremos contar no programa). Em Rust é uma convenção para `const` usar todas as letras em UPPERCASE (letras maiúsculas) com uso de _underscore_ (`_`) entre as palavras. O compilador está pronto limitar a operação em tempo de compilação. O método escolhido nos permite entender melhor o código, assim não precisamos definir a constante com valor de 10.800. Mais detalhes em [Referências em Rust com constantes][const-eval].
 
-The constant’s name is `THREE_HOURS_IN_SECONDS`, and its value is set to the
-result of multiplying 60 (the number of seconds in a minute) by 60 (the number
-of minutes in an hour) by 3 (the number of hours we want to count in this
-program). Rust’s naming convention for constants is to use all uppercase with
-underscores between words. The compiler is able to evaluate a limited set of
-operations at compile time, which lets us choose to write out this value in a
-way that’s easier to understand and verify, rather than setting this constant
-to the value 10,800. See the [Rust Reference’s section on constant
-evaluation][const-eval] for more information on what operations can be used
-when declaring constants.
+O valor da constante é válida em todo o programa dentro do escopo que declaramos. Essa propriedade torna constantes muito útil para valores que podem ser usados diferentes partes do seu código, por exemplo, no **jogo da adivinhação** poderia ser o número máximo de tentativas aceitas para que o jogador erre.
 
-Constants are valid for the entire time a program runs, within the scope in
-which they were declared. This property makes constants useful for values in
-your application domain that multiple parts of the program might need to know
-about, such as the maximum number of points any player of a game is allowed to
-earn, or the speed of light.
-
-Naming hardcoded values used throughout your program as constants is useful in
-conveying the meaning of that value to future maintainers of the code. It also
-helps to have only one place in your code that you would need to change if the
-hardcoded value needed to be updated in the future.
+Nome de constantes também auxilia na manutenção do código pelo fato de haver apenas um lugar em que a alteração precise ser feita em caso de mudanças.
 
 ### Shadowing
 
-As you saw in the guessing game tutorial in [Chapter
-2][comparing-the-guess-to-the-secret-number]<!-- ignore -->, you can declare a
-new variable with the same name as a previous variable. Rustaceans say that the
-first variable is _shadowed_ by the second, which means that the second
-variable is what the compiler will see when you use the name of the variable.
-In effect, the second variable overshadows the first, taking any uses of the
-variable name to itself until either it itself is shadowed or the scope ends.
-We can shadow a variable by using the same variable’s name and repeating the
-use of the `let` keyword as follows:
+Como você viu no [Capítulo 2][comparing-the-guess-to-the-secret-number]<!-- ignore -->, você pode declarar uma nova variável com o mesmo nome de uma variável anterior. Rustaceans dizem que isso é um _shadowing_ da primeira variável pela segunda, o que significa que o valor que o compilador irá usar quando você chamar a variável será o da última atribuição.
+De maneira prática a segunda variável "subscreve" a primeira, pegando qualquer uso da variável para si até que outra faça um novo _shadowing_ ou termine o escopo. Nós podemos "sombrear" uma variável usando o mesmo nome da variável precedido da palavra-chave `let`.
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Nome do arquivo: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-03-shadowing/src/main.rs}}
 ```
-
-This program first binds `x` to a value of `5`. Then, it creates a new variable
-`x` by repeating `let x =`, taking the original value and adding `1` so that
-the value of `x` is `6`. Then, within an inner scope created with the curly
-brackets, the third `let` statement also shadows `x` and creates a new
-variable, multiplying the previous value by `2` to give `x` a value of `12`.
-When that scope is over, the inner shadowing ends and `x` returns to being `6`.
-When we run this program, it will output the following:
+Primeiro, atribuímos a `x` um valor de `5`. Então, depois repetimos `let x =` pegando o valor original é somando `1`,  assim o valor de `x` passar ser `6`. Dentro de um escopo criado com `{}` o terceiro `let` também "subscreve temporariamente" o valor de `x` pela multiplicação do valor anterior por `2` nos dando um valor de `12`. Quando termina o escopo `x` volta a ser `6`. Essa saída:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-03-shadowing/output.txt}}
 ```
 
-Shadowing is different from marking a variable as `mut` because we’ll get a
-compile-time error if we accidentally try to reassign to this variable without
-using the `let` keyword. By using `let`, we can perform a few transformations
-on a value but have the variable be immutable after those transformations have
-completed.
+ Shadowing é diferente de uma variável `mut`! Se tivessemos usado a palavra `mut` teríamos um erro em tempo de compilação se acidentalmente tentarmos atribuir um novo valor a essa variável sem usar `let`. Assim, são mudanças que ocorrem no valor da variável e tornando imutavél novamente depois do shadowing.
 
-The other difference between `mut` and shadowing is that because we’re
-effectively creating a new variable when we use the `let` keyword again, we can
-change the type of the value but reuse the same name. For example, say our
-program asks a user to show how many spaces they want between some text by
-inputting space characters, and then we want to store that input as a number:
+Outra diferença é que estamos criando uma nova variável quando usamos `let` novamente e assim podemos mudar o tipo e o valor reutilizando o mesmo nome. Por exemplo, o programa pergunta ao usuário quantos espaços em branco há em um texto e desejamos armazenar esse valor como um número.
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-04-shadowing-can-change-types/src/main.rs:here}}
 ```
-
-The first `spaces` variable is a string type, and the second `spaces` variable
-is a number type. Shadowing thus spares us from having to come up with
-different names, such as `spaces_str` and `spaces_num`; instead, we can reuse
-the simpler `spaces` name. However, if we try to use `mut` for this, as shown
-here, we’ll get a compile-time error:
+Repare que a primeira variável `sapces` é do tipo _string_ e a segunda é do tipo numero. Se não existisse Shadowing teríamos que criar duas variáveis, por exemplo, `spaces_str`e `spaces_num`, mas ao invés disso podemos simplesmente `spaces` para os dois tipos. Se tentarmos usar `mut` teremos um erro em tempo de compilação.
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-05-mut-cant-change-types/src/main.rs:here}}
 ```
 
-The error says we’re not allowed to mutate a variable’s type:
+O erro nos mostra que não podemos mudar o tipo da variável:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-05-mut-cant-change-types/output.txt}}
 ```
-
-Now that we’ve explored how variables work, let’s look at more data types they
-can have.
+Agora que exploramos mais afundo como variáveis funcionam, veremos mais tipos de dados que podemos ter.
 
 [comparing-the-guess-to-the-secret-number]: ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number
 [data-types]: ch03-02-data-types.html#data-types
